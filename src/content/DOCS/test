@@ -1,0 +1,84 @@
+add_frontmatter() {
+    local dir="$1"
+    local title="$2"
+    local tag="$3"
+
+    local file="./$dir/$tag.mdx"
+
+    if [[ ! -f "$file" ]]; then
+        echo "File not found: $file"
+        return
+    fi
+
+    if [[ "$(head -n 1 "$file")" == "---" ]]; then
+        echo "Skipped: $file"
+        return
+    fi
+
+    printf -- '---\ntitle: "%s"\ntag: "%s"\n---\n\n' \
+        "$title" "$tag" > "$file.tmp"
+
+    cat "$file" >> "$file.tmp"
+    mv "$file.tmp" "$file"
+
+    echo "Updated: $file"
+}
+
+# Getting Started
+
+add_frontmatter Getting_Started "Introduction" "introduction"
+add_frontmatter Getting_Started "Installation" "installation"
+add_frontmatter Getting_Started "Quick Start" "quick-start"
+
+# CatPkg CLI
+
+add_frontmatter CatPkg_CLI "Overview" "catpkg-overview"
+add_frontmatter CatPkg_CLI "Install Packages" "catpkg-install"
+add_frontmatter CatPkg_CLI "Remove Packages" "catpkg-remove"
+add_frontmatter CatPkg_CLI "Update Packages" "catpkg-update"
+add_frontmatter CatPkg_CLI "Verify Packages" "catpkg-verify"
+add_frontmatter CatPkg_CLI "Command-line Options" "catpkg-options"
+
+# CatStrap
+
+add_frontmatter CatStrap "Overview" "catstrap-overview"
+add_frontmatter CatStrap "Distributions" "catstrap-distributions"
+add_frontmatter CatStrap "Install Packages" "catstrap-install"
+add_frontmatter CatStrap "Remove Packages" "catstrap-remove"
+add_frontmatter CatStrap "Update Packages" "catstrap-update"
+add_frontmatter CatStrap "Command-line Options" "catstrap-options"
+
+# Package Building
+
+add_frontmatter Package_Building "Overview" "build-overview"
+add_frontmatter Package_Building "Command-line Interface" "build-cli"
+add_frontmatter Package_Building "Build Configuration" "build-configuration"
+add_frontmatter Package_Building "Building Packages" "build-packages"
+add_frontmatter Package_Building "Target Architectures" "build-architectures"
+
+# Package Specification
+
+add_frontmatter Package_Specification "Package Format" "package-format"
+add_frontmatter Package_Specification "PACKAGEINFO" "packageinfo"
+add_frontmatter Package_Specification "FILEINFO" "fileinfo"
+add_frontmatter Package_Specification "Dependencies" "dependencies"
+add_frontmatter Package_Specification "Package Operations" "package-operations"
+
+# Architecture
+
+add_frontmatter Architecture "System Overview" "architecture-overview"
+add_frontmatter Architecture "CatStrap Library" "catstraplib"
+add_frontmatter Architecture "Protocol Management Controller" "pmc"
+add_frontmatter Architecture "OPSeC" "opsec"
+add_frontmatter Architecture "CAST Format" "cast"
+add_frontmatter Architecture "Package Database" "database"
+
+# Development
+
+add_frontmatter Development "Source Code" "source-code"
+add_frontmatter Development "Contributing" "contributing"
+add_frontmatter Development "Environment Variables" "environment-variables"
+add_frontmatter Development "Debugging" "debugging"
+add_frontmatter Development "Licenses" "licenses"
+
+unset -f add_frontmatter

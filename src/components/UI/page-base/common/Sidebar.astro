@@ -1,0 +1,324 @@
+---
+import bookmark from 'assets/bookmark.svg';
+
+const {
+    navigations,
+    side = "left",
+    open = true
+} = Astro.props;
+
+---
+<div
+	data-navigations={JSON.stringify(navigations)}
+	class:list={[
+	    "docs_sidebar",
+	    "scrollbar-thin",
+	    side,
+	    open ? "open" : "close"
+	]}>
+	{
+	    navigations.map(({ title, items }) => (
+	        <div class="p-1">
+	            <p>{title}</p>
+	            {
+	                items.map(({ name, dest }) => (
+	                    <a id={dest} onclick={`window.actions.sidebar.goto_docs(${JSON.stringify(dest)})`} class="w-full flex block p-2">
+	                    	<div class="w-full justify-center">{name}</div>
+	                    	<div class="flex flex-row-reverse">
+	                    		<div style={`--bookmark: url("${bookmark.src}")`} class="bookmark h-full aspect-square">{name[0]}</div>
+	                    	</div>
+	                    </a>
+	                ))
+	            }
+	        </div>
+	    ))
+	}
+</div>
+
+<script>
+	import $ from 'jquery';
+	window.actions ??= {};
+
+	let lastActiveTag = null;
+	
+	window.actions.sidebar = {
+		auto_scroll_active_detector: true,
+	    set(side, open) {
+	        $(`.docs_sidebar.${side}`)
+	            .toggleClass('open', open)
+	            .toggleClass('close', !open);
+	    },
+
+	    toggle(side) {
+	        const sidebar = $(`.docs_sidebar.${side}`);
+
+	        this.set(side, !sidebar.hasClass('open'));
+	    },
+	    set_active(tag) {
+			$(".docs_sidebar > div > .active")
+			    .removeClass('active');
+
+			$(`.docs_sidebar > div > #${tag}`)
+			    .removeClass('bookmark_go_top_animation bookmark_go_bottom_animation')
+			    .addClass('active');
+	    },
+		goto_docs(tag) {
+			const header = window.actions.header;
+
+			this.auto_scroll_active_detector = false;
+		    const items = $(".docs_sidebar > div > a");
+
+		    const from = items.index(items.filter(".active"));
+		    const to = items.index(items.filter(`#${tag}`));
+
+		    if (to === -1 || from === to)
+		        return;
+
+		    if (from !== -1) {
+				items.removeClass(
+				    "bookmark_go_top_animation bookmark_go_bottom_animation"
+				);
+
+				const between = items.slice(
+				    Math.min(from, to),
+				    Math.max(from, to) + 1
+				);
+
+				between.css("--bookmark_slide_index", index =>
+				    from < to ? index : between.length - index - 1
+				);
+
+				if (between.length) {
+				    void between[0].offsetWidth;
+				}
+
+				if (from > to) {
+				    between.addClass("bookmark_go_top_animation");
+				}
+				else if (from < to) {
+				    between.addClass("bookmark_go_bottom_animation");
+				}
+		    }
+
+
+		    const container = $('#container');
+		    const target = $(document.getElementById("docs_page_" + tag));
+
+		    if (!target.length)
+		        return;
+
+		    container.stop(true).animate({
+		        scrollTop: container.scrollTop()
+		            + target.offset().top
+		            - 50
+		            - container.offset().top
+		            - container.prop('clientTop')
+		            - $('#header').outerHeight()
+		    }, 500);
+			this.targetTag = tag;
+			this.auto_scroll_active_detector = false;
+			lastActiveTag = tag;
+			
+			const navigations = $('.docs_sidebar').data('navigations');
+			navigations.map(({ title, items }) => {
+				const doc = items.find(({ name, dest }) => dest == tag)
+				if(doc) {
+	        		header.set_group_doc_title(title, Math.sign(from - to));
+	        		header.set_doc_title(doc.name);
+				}
+			}) 
+
+			this.set_active(tag);
+		}
+	};
+
+	let lastActiveTagIdx = null;
+
+	$('#container').on('scroll', function () {
+	    const sidebar = window.actions.sidebar;
+	    const header = window.actions.header;
+	    const container = $(this);
+
+	    const offset = $('#header').outerHeight() + 50;
+	    const boundary = container.offset().top
+	        + container.prop('clientTop')
+	        + offset;
+
+	    let activeTag = null;
+	    let activeTagIdx = null;
+
+	    $('[id^="docs_page_"]').each(function (idx) {
+	        if ($(this).offset().top <= boundary + 1) {
+	            activeTag = this.id.slice('docs_page_'.length);
+	        	activeTagIdx = idx;
+	        }
+	    });
+
+	    if (!sidebar.auto_scroll_active_detector) {
+	        if (activeTag === sidebar.targetTag) {
+	            sidebar.auto_scroll_active_detector = true;
+	            sidebar.targetTag = null;
+	        }
+
+	        return;
+	    }
+
+	    if (activeTag !== null && activeTag !== lastActiveTag) {
+        	lastActiveTag = activeTag;
+	        const navigations = $('.docs_sidebar').data('navigations');
+			navigations.map(({ title, items }) => {
+				const doc = items.find(({ name, dest }) => dest == activeTag)
+				if(doc) {
+	        		header.set_group_doc_title(title, Math.sign(lastActiveTagIdx - activeTagIdx));
+	        		header.set_doc_title(doc.name);
+				}
+			}) 
+
+	        sidebar.set_active(activeTag);
+        	lastActiveTagIdx = activeTagIdx;
+	    }
+	});
+</script>
+
+<style>
+	.docs_sidebar {
+		cursor: default;
+		direction: rtl;
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+		top: 0;
+		width: 225px;
+		height: calc(100dvh - 40px);
+		background: white;
+	    transition: transform 0.25s ease-in-out;
+	}
+	.docs_sidebar > * {
+	    direction: ltr;
+	}
+
+	.docs_sidebar.left {
+	    left: 0;
+	}
+
+	.docs_sidebar.right {
+	    right: 0;
+	}
+
+	.docs_sidebar.open {
+	    transform: translateX(0);
+	}
+
+	.docs_sidebar.left.close {
+	    transform: translateX(-100%);
+	}
+
+	.docs_sidebar.right.close {
+	    transform: translateX(100%);
+	}
+
+	.docs_sidebar > div > a:hover .bookmark {
+		opacity: 0.5;
+	}
+
+
+    .docs_sidebar .bookmark {
+    	opacity: 0;
+
+    	background: --color-gray-500;
+
+	    background-image: var(--bookmark);
+	    background-repeat: no-repeat;
+	    background-position: center center;
+	    background-size: 25px 25px;
+
+	    color: white;
+	    font-weight: bold;
+
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+
+	    font-size: 50%;
+    }
+
+
+	.docs_sidebar {
+		font-size: 75%;
+		padding: 10px;
+	}
+	@media screen and (max-width: 768px) {
+		.docs_sidebar {
+			width: 150px;
+			font-size: 130%;
+			padding: 10px;
+		}
+	}
+
+	.docs_sidebar > p {
+		margin: 5px;
+	}
+	.docs_sidebar > div > a.active .bookmark {
+		opacity: 1;
+	}
+
+	@keyframes bookmark_slides {
+	    0% {
+	    	opacity: 1;
+	        transform: translateY(100%);
+	    }
+	    100% {
+	    	opacity: 1;
+	        transform: translateY(-100%);
+	    }
+	}
+
+	@keyframes fading_tabs {
+	    0% {
+	        transform: scale(2);
+	    }
+	    100% {
+	    	transform: scale(1);
+	    }
+	}
+
+	.docs_sidebar > div > a.bookmark_go_top_animation:not(.active),
+	.docs_sidebar > div > a.bookmark_go_bottom_animation:not(.active) {
+		animation: fading_tabs 50ms linear;
+	    animation-delay: calc(var(--bookmark_slide_index, 0) * 50ms);
+	    animation-fill-mode: none;
+	}
+	.docs_sidebar > div > a.bookmark_go_top_animation:not(.active) .bookmark {
+	    animation: bookmark_slides 50ms linear;
+	    animation-delay: calc(var(--bookmark_slide_index, 0) * 50ms);
+	    animation-fill-mode: none;
+	}
+	.docs_sidebar > div > a.bookmark_go_bottom_animation:not(.active) .bookmark {
+	    --step: 50ms;
+
+	    animation: bookmark_slides calc(var(--step) * 2) linear reverse;
+	    animation-delay: calc(var(--bookmark_slide_index, 0) * var(--step));
+	    animation-fill-mode: none;
+	}
+	.docs_sidebar > div > a {
+		border: none;
+		cursor: pointer;
+		color: var(--color-gray-600);
+		border-color: var(--color-gray-200);
+		padding-left: 20px;
+		border-left-style: solid;
+		border-width: 1px;
+	}
+	.docs_sidebar > div > a:hover {
+		color: var(--color-gray-300);
+		border-color: var(--color-gray-200);
+		border-width: 2px;
+	}
+
+	.docs_sidebar > div > a.active {
+		color: var(--color-gray-900);
+		border-color: var(--color-gray-800);
+		border-width: 2px;
+	}	
+</style>

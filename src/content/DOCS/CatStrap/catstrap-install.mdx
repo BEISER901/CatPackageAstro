@@ -1,0 +1,46 @@
+---
+title: "Install Packages"
+tag: "catstrap-install"
+---
+
+# Install Packages
+
+Installing packages via CatStrap does not require the packages to be present in the file system. 
+
+The packages available for installation (declared in InstallManifset) can be checked using the `--list` option.
+
+`sudo ./extra/CAST/catstrap-catpkg-* --install OR --install <packages>`
+
+Installation examples:
+
+Installation/update all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-* --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-* --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```

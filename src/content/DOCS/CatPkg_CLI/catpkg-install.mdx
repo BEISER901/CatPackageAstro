@@ -1,0 +1,63 @@
+---
+title: "Install Packages"
+tag: "catpkg-install"
+---
+
+# Install Packages
+
+Installing packages ( It also updates packages if necessary. ) via CATPKG-CLI involves installing `.catpackage` packages and passing the path to them. 
+Several ways of passing arguments are supported:
+```sh
+~ $ ls
+base-devel@*.catpackage
+catpkg-build@*.catpackage
+catpkg@*.catpackage
+catstrap-bin@*.catpackage
+catstraplib@*.catpackage
+filesystem@*.catpackage
+```
+
+```sh
+sudo catpkg install *.catpackage
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg-build@* catpkg@* catstrap-bin@* catstraplib@* filesystem@*                                                                                           
+   Packages size: - MiB                                                                                
+   Will be installed: - KiB                                                                          
+   Changing the size: - MiB                                                                           
+
+################################################                                                          
+
+Install the current packages? [Y\n]: 
+```
+
+```sh
+sudo catpkg install catpkg@*.catpackage catpkg-build@*.catpackage                        16:05 
+
+!!###################[info]###################!!
+
+   Installing: catpkg@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - B
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+```sh
+sudo catpkg install filesystem@*.catpackage
+
+!!###################[info]###################!!
+
+   Installing: filesystem@2.0b
+   Packages size: 10.00 KiB                     
+   Will be installed: 150.41 KiB
+   Changing the size: +140.41 KiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```

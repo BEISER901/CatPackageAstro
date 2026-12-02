@@ -1,0 +1,39 @@
+---
+title: "Remove Packages"
+tag: "catstrap-remove"
+---
+
+# Remove Packages
+
+Removing via CatStrap is fundamentally no different from CATPKG-CLI; removal involves transferring package names and verifying their presence in the CatPackage database.
+
+`sudo ./extra/CAST/catstrap-catpkg-* --remove <packages>`
+
+Removing examples:
+
+There are several ways to remove packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-* --remove catstrap-bin catstraplib
+
+!!###################[info]###################!!                                                          
+
+   Removal: catstrap-bin@* catstraplib@*                                                                            
+   Will be released: - KiB                                                                             
+
+################################################                                                          
+
+Delete the current packages? [Y\n]:     
+```
+
+Removing of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-* --remove catstraplib
+!!###################[info]###################!!                                                          
+
+   Removal: catstraplib@*                                                                            
+   Will be released: - KiB                                                                             
+
+################################################                                                          
+
+Delete the current packages? [Y\n]:
+```

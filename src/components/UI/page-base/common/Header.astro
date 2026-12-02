@@ -1,0 +1,204 @@
+---
+import Logo from 'assets/CatPackageBanerFuture.svg';
+import background from 'assets/CatPackageSiteBckground.svg';
+import arrow_bottom from 'assets/ArrowBottom.svg';
+
+import HeroContent from "content/hero.mdx"
+---
+
+<div id="header">
+	<Logo id="logo" class="cat_show" />
+
+	<div id="doc_info" class="flex flex-col h-full only_smaller overflow-clip pr-8">
+		<div id="doc_group_title" class="h-full ml-10 flex items-center text-[80%]" />
+		<div id="doc_title" class="h-full ml-10 flex items-center text-[75%] text-gray-500" />
+	</div>
+</div>
+
+<script>
+	import $ from 'jquery';
+	window.actions ??= {};
+
+	window.actions.header = {
+		set_group_doc_title(text, dir=1) {
+			if(text == $("#header #doc_group_title").text())
+				return;
+			$({ x: 0 }).animate({ x: 120 }, {
+			    duration: 200,
+			    easing: "swing",
+
+			    step: function (value) {
+			        $("#header #doc_group_title").css("transform", `translateX(${dir * value}px)`);
+			        $("#header #doc_group_title").css("opacity", `${120 - value}%`);
+			    },
+
+			    complete() {
+					$("#header #doc_group_title")
+						.text(text)
+					$({ x: -120 }).animate({ x: 0 }, {
+					    duration: 200,
+					    easing: "swing",
+
+					    step: function (value) {
+					        $("#header #doc_group_title").css("transform", `translateX(${dir * value}px)`);
+			        		$("#header #doc_group_title").css("opacity", `${120 + value}%`);
+					    }
+					});
+			    }
+			});
+		},
+		set_doc_title(text, dir=1) {
+			$("#header #doc_title")
+				.text(text)
+		}
+	}
+</script>
+
+<style>
+	@media screen and (max-width: 768px) {
+		#header {
+			font-size: 150%;
+		}
+	}
+	#header #doc_info {
+	    mask-image: linear-gradient(
+	        to right,
+	        transparent 0%,
+	        black 20%,
+	        black 80%,
+	        transparent 100%
+	    );
+	}
+	#header {
+		display: flex;
+		padding: 5px;
+		align-items: center;
+		position: fixed;
+		width: 100%;
+		height: 70px;
+		background: #2A7B9B;
+		background: linear-gradient(90deg, rgb(0, 159.69, 223.13) 0%, rgba(0, 159.69, 223.13, 0) 100%);
+		z-index: 999;
+	}
+
+	@keyframes header-smalling {
+	    0% {
+			background: linear-gradient(90deg, rgb(0, 159.69, 223.13) 0%, rgba(0, 159.69, 223.13, 0) 100%);
+			height: 70px;
+	    }
+	    30% {
+			background: rgb(0, 159.69, 223.13);
+			height: 75px;
+	    }
+	    100% {
+	    	background: white;
+			height: 41px;
+	    }
+	}
+
+	#header.smaller {
+		animation: header-smalling 0.25s cubic-bezier(.42, 0, .58, 1) forwards;
+	}
+
+	#header #logo {
+		width: 200px;
+	}
+	#header.smaller #logo {
+		max-width: 100px;
+		width: 25%;
+	}
+
+	#header:not(.smaller) .only_smaller {
+		opacity: 0;
+	}
+
+	#logo {
+		height: 100%;
+	}
+
+	@keyframes cat-appearance {
+	    0% {
+	        transform: translate(404px, 360px);
+	    }
+
+	    80% {
+	        transform: translate(556px, -5px);
+	    }
+
+	    100% {
+	        transform: translate(550px, 10px);
+	    }
+	}
+
+	#logo.only_text :global(#cat),
+	#logo.cat_show :global(#cat) {
+	    animation: cat-appearance 1s cubic-bezier(.42, 0, .58, 1) forwards;
+	}
+
+	#logo.only_text :global(#cat),
+	#logo.cat_hide :global(#cat) {
+	    animation: cat-appearance 1s cubic-bezier(.42, 0, .58, 1) reverse forwards;
+	}
+
+	@keyframes front-panel-hide {
+	    from {
+	        transform: matrix(0.906, 0.423, -0.423, 0.906, 306, 26)
+	                   translateY(0);
+	    }
+
+	    to {
+	        transform: matrix(0.906, 0.423, -0.423, 0.906, 306, 26)
+	                   translateY(1000px);
+	    }
+	}
+
+	@keyframes back-panel-hide {
+	    from {
+	        transform: matrix(0.906, 0.423, -0.423, 0.906, 306, 26)
+	                   translateX(0);
+	    }
+
+	    to {
+	        transform: matrix(0.906, 0.423, -0.423, 0.906, 306, 26)
+	                   translateX(-1000px);
+	    }
+	}
+
+	@keyframes logo-text-full {
+	    from {
+	        scale: 1;
+	        fill: white;
+	    }
+
+	    to {
+	        scale: 1.5;
+	        fill: black;
+	    }
+	}
+
+	#logo :global(#text) {
+		fill: white;
+		cursor: pointer;
+	    transform-box: fill-box;
+	    transform-origin: 400px 100px;
+	}
+
+	#logo :global(#text:hover) {
+	  fill: #99e2ff;
+	}
+
+	#logo.only_text :global(#text) {
+	    animation: logo-text-full 0.25s ease-in-out forwards;
+		animation-delay: 1.25s;
+	}
+
+	#logo.only_text :global(#front-panel) {
+	    animation: front-panel-hide 0.25s ease-in-out forwards;
+		animation-delay: 1.25s;
+	}
+
+	#logo.only_text :global(#back-panel) {
+	    animation: back-panel-hide 0.25s ease-in-out forwards;
+		animation-delay: 1s;
+	}
+</style>

@@ -1,0 +1,64 @@
+---
+title: "Distributions"
+tag: "catstrap-distributions"
+---
+
+# Distributions
+
+<table>
+  <tr>
+    <td>
+    Name
+	</td>
+	<td>
+	Appointment
+	</td>
+  </tr>
+  <tr>
+    <td>
+    CatStrap
+	</td>
+	<td>
+	The CatPackage system for installing/removing/updating packages and working with the database.
+	</td>
+  </tr>
+  <tr>
+    <td>
+    CAST
+	</td>
+	<td>
+	Storing data (Packages, binary files, manifest...) and providing a custom (From cast-cli) and standard (From cast-header) command interface.
+	</td>
+  </tr>
+  <tr>
+    <td>
+    cast-cli ( CatStrap custom )
+	</td>
+	<td>
+	cast-cli is the standard root executable file in the CAST archive (tar). In CatStrap-CAST, it is used to provide the primary console interface.
+	</td>
+  </tr>
+</table>
+
+## cust-cli ( CatStrap custom ) structure
+
+```sh
+~ $ ./catstrap-catpkg-3.0.0b-x86_64 --tree
+
+cast-cli.elf                                                         
+packages/ # Packages for installation (not declared)                                                           
+packages/base-devel@2.0.0b.catpackage                                  
+packages/catpkg@3.0.0b.catpackage                                    
+packages/catstrap-bin@3.0.0b.catpackage                              
+packages/catstraplib@3.0.0b.catpackage                               
+packages/filesystem@2.0b.catpackage                                  
+packages/catpkg-build@2.0.0b.catpackage                              
+bin/ # The CatStrap-CAST binary files allow you to run them as `./catstrap-catpkg-3.0.0b-x86_64 bin-name arg1 arg2 ... argN`.                                                                
+bin/tar                                                              
+bin/catpkg-command                                                   
+InstallManifest # A list of paths relative to the root of the archive (tar) CAST packages for installation, for example:
+# packages/catpkg@*.catpackage
+# packages/catpkg-build@*.catpackage
+# ...
+# and so on.
+```

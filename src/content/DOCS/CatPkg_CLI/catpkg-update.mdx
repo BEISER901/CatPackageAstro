@@ -1,0 +1,54 @@
+---
+title: "Update Packages"
+tag: "catpkg-update"
+---
+
+# Update Packages
+
+Updating packages via CATPKG-CLI is similar in interface software to `install`, unlike `install`, updating also implies the presence of a package in the CatPackage database and also the transfer of the package path to install .catpakcage.
+
+Updating the package to the same version can be useful for troubleshooting, for example, if there is a shortage of files that were deleted for some reason. The update does not delete files; it compares the database with the changes that need to be made, without affecting important directories, and brings the system up to date.
+
+Similarly to `install`, `update` has several ways to pass arguments:
+
+```sh
+sudo catpkg update filesystem@*.catpackage
+
+!!###################[info]###################!!                                                          
+
+   Update: filesystem@*
+   Packages size: - KiB
+   Additional space: - KiB                                                                                                           
+
+################################################
+
+Update the current packages? [Y\n]:
+```
+
+```sh
+sudo catpkg update filesystem@*.catpackage catstraplib@*.catpackage                                       16:30 
+
+!!###################[info]###################!!                                      
+
+   Update: filesystem@* catstraplib@*                                                             
+   Packages size: - MiB
+   Additional space: - KiB
+
+################################################                                                                         
+
+Update the current packages? [Y\n]: 
+```
+
+```sh
+sudo catpkg update *.catpackage
+
+!!###################[info]###################!!                                                          
+
+   Update: filesystem@* base-devel@*.catpackage catstrap-bin@*.catpackage catstraplib@*.catpackage catpkg@*.catpackage catpkg-build@*.catpackage
+   Packages size: - MiB
+   Additional space: - KiB                                                                                                           
+
+################################################
+
+Update the current packages? [Y\n]:
+```

@@ -1,0 +1,34 @@
+---
+title: "Remove Packages"
+tag: "catpkg-remove"
+---
+
+# Removing Packages
+
+Removing packages via CATPKG-CLI involves deleting a package by its name and ensuring that the package’s records exist in the catpackage database.
+
+There are several ways to remove packages:
+```sh
+sudo catpkg remove catstrap-bin catstraplib
+!!###################[info]###################!!                                                          
+
+   Removal: catstrap-bin@* catstraplib@*                                                                            
+   Will be released: - KiB                                                                             
+
+################################################                                                          
+
+Delete the current packages? [Y\n]:     
+```
+
+Removing of specific packages:
+```sh
+sudo catpkg remove catstraplib
+!!###################[info]###################!!                                                          
+
+   Removal: catstraplib@*                                                                            
+   Will be released: - KiB                                                                             
+
+################################################                                                          
+
+Delete the current packages? [Y\n]:
+```

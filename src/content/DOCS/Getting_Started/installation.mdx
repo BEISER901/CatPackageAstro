@@ -1,0 +1,371 @@
+---
+title:	"Installation"
+tag:	"installation"
+---
+# Installation
+Installing catpkg is not mandatory. You can use CatStrap to install the necessary packages, but there is also catpkg-cli (or catpkg), which provides a command-line interface for working with catstraplib, including custom commands provided by other packages. catpkg-cli can be removed as a regular package if it has no dependencies (for example: the catpkg-build package, which provides the catpkg-cli extension).
+
+There is a list of standard packages required for the operation of catpkg-cli:
+
+|		Package          | 	                    Appointment                                                |
+|------------------------|---------------------------------------------------------------------------------|
+| filesystem			 | Provides a standard Linux‑based root file system structure.                     |
+| catstrap-bin      	 | Provides the standard binary files required for the operation of catstraplib.   |
+| catstraplib       	 | Provides a dynamic library for working with catstrap and related utilities.     |
+| base-devel        	 | Provides the standard utilities required for building programs, on which catpkg-cli depends. |
+| catpkg       	 		 | It is a CLI provider for catstraplib, installing, updating, and removing packages, as well as performing other actions via the command-line interface ( `catpkg <args>` ). |
+
+There are also additional (optional) packages:
+
+|		Package          | 	                    Appointment                                                |
+|------------------------|---------------------------------------------------------------------------------|
+| catpkg-build      	 | The extension that provides catpkg-cli commands for package assembly is .catpackage |
+| catpkg-net             | An extension that provides catpkg-cli commands for working with the internet, installing packages, updating, and performing other actions. |
+
+## Installation methods
+### 1. Installation method via CAST
+#### catstrap-catpkg
+
+`catstrap-catpkg` is a complete standard installer with all the necessary optional packages for building, installing, and other tasks.
+
+`catstrap-catpkg` also includes the packages provided by `catstrap-catpkg-lite` and `catstrap-catpkg-net`.
+
+<details>
+<summary>x86_64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-x86_64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installation/update all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+<details>
+<summary>aarch64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-aarch64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installing all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+> Substitute * with the package version.
+
+#### catstrap-catpkg-lite
+
+`catstrap-catpkg-net` - is an extended version of `catstrap-catpkg-lite`, providing tools for working with the internet, package installation, updates, and more.
+
+catstrap-catpkg-lite provides a stripped‑down version containing only the packages necessary for installing catpkg-cli.
+
+<details>
+<summary>x86_64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-x86_64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installation/update all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+<details>
+<summary>aarch64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-aarch64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installing all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+> Substitute * with the package version.
+
+#### catstrap-catpkg-net
+
+
+
+<details>
+<summary>x86_64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-x86_64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installation/update all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-x86_64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+<details>
+<summary>aarch64</summary>
+The installer content:
+```sh
+~$ ./extra/CAST/catstrap-catpkg-*-aarch64 --tree
+
+cast-cli.elf                                    
+packages/
+packages/base-devel@*.catpackage                                          
+packages/catpkg@*.catpackage         
+packages/catstrap-bin@*.catpackage
+packages/catstraplib@*.catpackage
+packages/filesystem@*.catpackage
+packages/catpkg-build@*.catpackage
+bin/
+bin/tar                                         
+bin/catpkg-command
+InstallManifest
+```
+
+Installing all packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install
+
+!!###################[info]###################!!
+
+   Installing: base-devel@* catpkg@* catstrap-bin@* catstraplib@* filesystem@* catpkg-build@*
+   Packages size: - MiB
+   Will be installed: - KiB
+   Changing the size: - MiB
+
+################################################
+
+Install the current packages? [Y\n]: 
+```
+
+Installation/update of specific packages:
+```sh
+sudo ./extra/CAST/catstrap-catpkg-*-aarch64 --install filesystem catstrap-bin
+
+!!###################[info]###################!!
+
+   Installing: catstrap-bin@* filesystem@*
+   Packages size: - KiB
+   Will be installed: - KiB                
+   Changing the size: - KiB
+
+################################################                                   
+
+Install the current packages? [Y\n]: 
+```
+
+</details>
+
+> Substitute * with the package version.

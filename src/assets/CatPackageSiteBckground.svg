@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="3800" height="2500"
+     viewBox="0 0 3800 2500"
+     fill="none"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <clipPath id="clip_path_1">
+      <rect width="3800" height="2500" />
+    </clipPath>
+
+    <radialGradient id="gradient_2"
+                    gradientUnits="userSpaceOnUse"
+                    cx="0" cy="0" r="1"
+                    gradientTransform="matrix(0 2510 -1880.912 0 954.889 0)">
+      <stop offset="0.12" stop-color="#A38CFF" />
+      <stop offset="1" stop-color="#24C1FF" />
+    </radialGradient>
+
+    <filter id="filter_3"
+            x="-100%" y="-100%"
+            width="300%" height="300%"
+            color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="512" />
+    </filter>
+
+    <filter id="filter_4"
+            x="-100%" y="-100%"
+            width="300%" height="300%"
+            color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="430" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#clip_path_1)">
+
+    <g>
+
+      <path
+        d="M1489.0016 2510.0002C1489.0016 2510.0002 1833.8333 2312.4155 1903.0016 2011.0012C1972.1698 1709.5869 1489.0016 0 1489.0016 0L0 0L0 2490.8713L1489.0016 2510.0002Z"
+        fill="url(#gradient_2)"
+        fill-rule="evenodd"
+        filter="url(#filter_3)">
+
+      </path>
+    </g>
+
+    <g>
+
+      <path
+        d="M320.77002 34.515751C320.77002 34.515751 -164.60596 645.01575 58.769043 958.51575C282.14429 1272.0155 1214.2705 1288.5157 1214.2705 1288.5157L1214.2705 0L320.77002 34.515751Z"
+        fill="#52B1FF"
+        fill-rule="evenodd"
+        filter="url(#filter_4)"
+        transform="translate(2585.731 -38.516)">
+
+      </path>
+    </g>
+
+  </g>
+</svg>

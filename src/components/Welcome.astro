@@ -1,0 +1,480 @@
+---
+import Header from "components/UI/page-base/common/Header.astro"
+import SideBar from "components/UI/page-base/common/Sidebar.astro"
+
+import background from 'assets/CatPackageSiteBckground.svg';
+import arrow_bottom from 'assets/ArrowBottom.svg';
+
+import HeroContent from "content/hero.mdx"
+
+const docs = import.meta.glob('content/DOCS/**/*.mdx', {
+    eager: true
+});
+
+const docsNavigationsMap =
+{
+	"Getting Started":
+		[
+			"introduction",
+			"installation",
+			"quick-start"
+		],
+	"CatPkg CLI":
+		[
+			"catpkg-overview",
+			"catpkg-install",
+			"catpkg-remove",
+			"catpkg-update",
+			"catpkg-verify",
+			"catpkg-variables",
+			"catpkg-options"
+		],
+	"CatStrap":
+	 [
+			"catstrap-overview",
+			"catstrap-distributions",
+			"catstrap-install",
+			"catstrap-remove",
+			"catstrap-update",
+			"catstrap-variables",
+			"catstrap-options"
+		],
+	"CATPKG-MAKE":
+		[
+		"catpkg-make-overview",
+		"catpkg-make-reference",
+		"catpkg-make-installation",
+		"catpkg-make-init"
+		],
+	"DSL":
+		[
+			"dsl-catpkg-common",
+			"dsl-catpkg-1.0",
+			"dsl-catpkg-1.1",
+			"dsl-catpkg-2.0"
+		],
+	"Package Building":
+		[
+			"build-overview",
+			"build-cli",
+			"build-configuration",
+			"build-packages",
+			"build-architectures"
+		],
+	"Package Specification":
+		[
+			"package-format",
+			"packageinfo",
+			"fileinfo",
+			"dependencies",
+			"package-operations"
+		],
+	"Architecture":
+		[
+			"architecture-overview",
+			"catstraplib",
+			"pmc",
+			"opsec",
+			"cast",
+			"database"
+		],
+	"Development":
+		[
+			"source-code",
+			"contributing",
+			"environment-variables",
+			"debugging",
+			"licenses"
+		]
+}
+
+const docsByTag = new Map(
+    Object.values(docs).map(doc => [
+        doc.frontmatter.tag,
+        doc
+    ])
+);
+
+const docsNavigations = Object.entries(docsNavigationsMap).map(
+    ([title, tags]) => ({
+        title,
+        items: tags
+            .map(tag => docsByTag.get(tag))
+            .filter(doc => doc !== undefined)
+            .map(doc => ({
+                name: doc.frontmatter.title,
+                dest: `${doc.frontmatter.tag}`,
+                content: doc.default
+            }))
+    })
+);
+
+---
+<div id="container">
+	<Header />
+	<div id="background-fill"/>
+	<img id="background" src={background.src} alt="" fetchpriority="high" />
+	<video src="/videos/tty4.mp4"
+		autoplay
+		muted
+		loop
+		playsinline
+		class="background-video"
+	>
+	</video>
+
+	<dev class="absolute w-full h-1/2 top-1/5 flex max-[725px]:flex-col justify-center items-center">
+		<section class="
+			max-[1000px]:w-full
+			prose
+			prose-invert
+			max-w-none
+			text-white
+			hero
+			rounded-lg
+			px-6
+			py-8
+			ring
+			shadow-xl
+			ring-gray-900/5
+			h-full
+			w-100
+			bg-gray-800/60
+		">
+    		<div class="
+    			w-full
+    			text-[10px]
+    			prose-2xl
+    		">
+				<HeroContent />
+    		</div>
+
+<!-- 			<div class="flex flex-col mt-20">
+				<div class="flex flex-col">
+					<p>How to install?</p>
+					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+					  Install catstrap
+					</button>
+					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+					  Install catstrap-lite
+					</button>
+					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+					  Install catstrap-net
+					</button>
+				</div>
+			</div> -->
+		</section>
+
+		<section class="
+			max-[1000px]:w-full
+			max-w-none
+			text-white
+			hero
+			rounded-lg
+			px-6
+			py-8
+			ring
+			shadow-xl
+			ring-gray-900/5
+			h-full
+			w-150
+			bg-gray-500/20
+		">
+			<h1>Build your own operating system.</h1>
+			<br/>
+			<br/>
+			Create a dependency-free operating system for x86_64 and AArch64.
+			<br/>
+			<br/>
+			CatPackage provides essential system utilities within a minimal environment. Installation is handled by CATSTRAP, a dedicated CAST-based installer.
+			<br/>
+			<br/>
+			A command-line interface is also provided for interacting with the catstraplib library, included in the standard distributions of catstrap-lite, catstrap-net, and catstrap.
+			<br/>
+			<div class="inline-flex mt-20">
+			  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l">
+			    Check DOCS
+			  </button>
+			  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
+			    DEMO
+			  </button>
+			</div>
+		</section>
+	</dev>
+
+	<dev class="docs-container top-full w-full relative flex flex-col">
+		<div class="sticky top-[40px] self-start left-0 h-0 w-60">
+			<SideBar side="left" open={false} navigations={docsNavigations} /> 
+		</div>
+		<div class="docs-pages prose p-5 max-w-none max-[1000px]:text-[200%]">
+			{
+			    docsNavigations.map(({ title, items }) => (
+			        <section class="pt-10">
+			            <h1>{title}</h1>
+
+			            {items.map(({ dest, content: Content }) => (
+			                <section class="mt-15" id={ "docs_page_" + dest}>
+			                    <Content />
+			                </section>
+			            ))}
+			        </section>
+			    ))
+			}
+		</div>
+		<div class="flex justify-center w-full mt-30">
+			<img src="https://raw.githubusercontent.com/ModuDevCore/.github/refs/heads/main/Images/Baner.svg" width="200px"/>
+		</div>
+	</dev>
+</div>
+
+<script>
+	import $ from 'jquery';
+
+	let lastScroll = $('#container').scrollTop();
+	let current_page = 0;
+
+	const headerFreeScroll = $(window).height() / 3;
+	const logo = $('#logo');
+	const header = $('#header');
+
+	$('#container').on('scroll', function () {
+	    const currentScroll = $(this).scrollTop();
+
+	    if (header.hasClass('smaller') && currentScroll <= headerFreeScroll) {
+			$('#container').stop();
+	        header.removeClass('smaller');
+	    	logo.removeClass('cat_hide cat_show only_text');
+			
+			void logo[0].getBoundingClientRect();
+
+			logo.addClass('cat_show');
+	    	window.actions.sidebar.set("left", false)
+	    }
+	    else if (!header.hasClass('smaller') && currentScroll > headerFreeScroll) {
+			$('#container').stop();
+	        header.addClass('smaller');
+			logo.removeClass('cat_hide cat_show');
+			
+			void logo[0].getBoundingClientRect();
+
+			logo.addClass('only_text');
+	    	window.actions.sidebar.set("left", true)
+	    }
+
+	});
+
+	$('#container').on('scrollend', function () {
+	    const container = $(this);
+	    const currentScroll = container.scrollTop();
+
+	    const pageBoundary = container.prop('clientHeight') - 40;
+
+	    const next_page = currentScroll > headerFreeScroll ? 1 : 0;
+
+	    let scrollTo = currentScroll;
+
+	    if (current_page !== next_page) {
+	        current_page = next_page;
+
+	        scrollTo = current_page === 0
+	            ? 0
+	            : Math.max(currentScroll, pageBoundary);
+	    }
+	    else {
+	        if (current_page === 0) {
+	            scrollTo = 0;
+	        }
+	        else if (current_page === 1 && currentScroll < pageBoundary) {
+	            scrollTo = pageBoundary;
+	        }
+	    }
+
+	    if (Math.abs(scrollTo - currentScroll) > 1) {
+	        container.stop().animate({
+	            scrollTop: scrollTo
+	        }, 10);
+	    }
+	});
+</script>
+
+<style>
+	.background-video {
+		height: 100%;
+		opacity: 0.25;
+		position: absolute;
+		z-index: -2;
+		object-fit: cover;
+		object-position: left;
+	}
+	#background-fill {
+		position: absolute;
+		background: black;
+		z-index: -3;
+
+		top: 0;
+		left: 0;
+
+		width: 100%;
+		height: 100%;
+	}
+	#background {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		filter: blur(100px);
+	}
+
+	#container {
+		position: relative;
+		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+		height: 100%;
+		width: 100%;
+
+		scrollbar-width: none;
+
+		overflow: auto; 
+	}
+
+	#container::-webkit-scrollbar {
+	    display: none;
+	}
+
+	main {
+		height: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	h1 {
+		font-size: 22px;
+		margin-top: 0.25em;
+	}
+
+	#links {
+		display: flex;
+		gap: 16px;
+	}
+
+	#links a {
+		display: flex;
+		align-items: center;
+		padding: 10px 12px;
+		color: #111827;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	#links a:hover {
+		color: rgb(78, 80, 86);
+	}
+
+	#links a svg {
+		height: 1em;
+		margin-left: 8px;
+	}
+
+	#links a.button {
+		color: white;
+		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		box-shadow:
+			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
+		border-radius: 10px;
+	}
+
+	#links a.button:hover {
+		color: rgb(230, 230, 230);
+		box-shadow: none;
+	}
+
+	pre {
+		font-family:
+			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
+			monospace;
+		font-weight: normal;
+		background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		margin: 0;
+	}
+
+	h2 {
+		margin: 0 0 1em;
+		font-weight: normal;
+		color: #111827;
+		font-size: 20px;
+	}
+
+	p {
+		color: #4b5563;
+		font-size: 16px;
+		line-height: 24px;
+		letter-spacing: -0.006em;
+		margin: 0;
+	}
+
+	code {
+		display: inline-block;
+		background:
+			linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,
+			linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;
+		border-radius: 8px;
+		border: 1px solid transparent;
+		padding: 6px 8px;
+	}
+
+	.box {
+		padding: 16px;
+		background: rgba(255, 255, 255, 1);
+		border-radius: 16px;
+		border: 1px solid white;
+	}
+
+	#news:hover {
+		background: rgba(255, 255, 255, 0.55);
+	}
+
+	#container .docs-container {
+		justify-items: center;
+		align-items: center;
+	}
+
+	#container .docs-pages {
+		width: 700px;
+	}
+
+	@media screen and (max-width: 768px) {
+		#container {
+			display: flex;
+			flex-direction: column;
+		}
+
+		#container .docs-container {
+			align-items: end;
+		}
+		#container .docs-pages {
+			width: 320px;
+		}
+
+		#hero {
+			display: block;
+			padding-top: 10%;
+		}
+
+		#links {
+			flex-wrap: wrap;
+		}
+
+		#links a.button {
+			padding: 14px 18px;
+		}
+
+		h1 {
+			line-height: 1.5;
+		}
+	}
+</style>

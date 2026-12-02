@@ -1,0 +1,26 @@
+---
+title: "Overview"
+tag: "catpkg-overview"
+---
+
+# CATPKG-CLI Overview
+
+CATPKG-CLI is a command-line interface provided with the `catpkg@*.catpackage` package. The package contains the catpkg binary executable file.
+Example usage:
+```sh
+sudo catpkg install catpkg-build@*.catpackage
+```
+```sh
+sudo catpkg database list
+```
+```sh
+sudo catpkg verify catpkg-build
+```
+```sh
+sudo catpkg update catstraplib@*.catpackage
+```
+```sh
+sudo catpkg remove catpkg-build
+```
+
+CATPKG-CLI is only required for packages that depend on it; by default, it is optional.
