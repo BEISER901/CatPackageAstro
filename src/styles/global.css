@@ -6,12 +6,14 @@
     --header-font-size: 100%;
     --header-logo-width: 200px;
     
-    --header-smaller-height: 50px;
+    --header-smaller-height: 40px;
     --header-smaller-scale-text-logo: 1.2;
 
     --sidebar-width: 225px;
     --doc-align: center;
     --doc-width: 700px;    
+
+    --page-transition-scale: 0;
 }
 
 html {
@@ -32,10 +34,12 @@ html, body {
 
 @media screen and (max-width: 750px) {
     :root {
+        --header-height: 50px;
+        --header-logo-width: 150px;
         --header-font-size: 200%;
-        --header-smaller-height: 70px;
+        --header-smaller-height: 40px;
         --sidebar-width: 35%;
-        --doc-width: 65%;
+        --doc-width: 100%;
         font-size: 50%;
         --doc-font-size: 160%;
     }

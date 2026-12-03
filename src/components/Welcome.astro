@@ -3,7 +3,7 @@ import Header from "components/UI/page-base/common/Header.astro"
 import SideBar from "components/UI/page-base/common/Sidebar.astro"
 
 import background from 'assets/CatPackageSiteBckground.svg';
-import arrow_bottom from 'assets/ArrowBottom.svg';
+import ArrowBottom from 'assets/ArrowBottom.svg';
 
 import HeroContent from "content/hero.mdx"
 
@@ -112,119 +112,125 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 ---
 <div id="container">
 	<Header />
-	<div id="background-fill"/>
-	<img id="background" src={background.src} alt="" fetchpriority="high" />
-	<video src="/videos/tty4.mp4"
-		autoplay
-		muted
-		loop
-		playsinline
-		class="background-video"
-	>
-	</video>
+	<div id="first-page">
+		<div id="background-fill"/>
+		<img id="background" src={background.src} alt="" fetchpriority="high" />
+		<video src="/videos/tty4.mp4"
+			autoplay
+			muted
+			loop
+			playsinline
+			class="background-video"
+		>
+		</video>
 
-	<dev class="absolute w-full h-1/2 top-1/5 flex max-[725px]:flex-col justify-center items-center">
-		<section class="
-			max-[1000px]:w-full
-			prose
-			prose-invert
-			max-w-none
-			text-white
-			hero
-			rounded-lg
-			px-6
-			py-8
-			ring
-			shadow-xl
-			ring-gray-900/5
-			h-full
-			w-100
-			bg-gray-800/60
-		">
-    		<div class="
-    			w-full
-    			text-[10px]
-    			prose-2xl
-    		">
-				<HeroContent />
-    		</div>
+		<div class="absolute w-full h-1/2 top-1/5 flex max-[725px]:flex-col justify-center items-center">
+			<section class="
+				max-[1000px]:w-full
+				prose
+				prose-invert
+				max-w-none
+				text-white
+				hero
+				rounded-lg
+				px-6
+				py-8
+				ring
+				shadow-xl
+				ring-gray-900/5
+				h-full
+				w-100
+				bg-gray-800/60
+			">
+	    		<div class="
+	    			w-full
+	    			text-[10px]
+	    			prose-2xl
+	    		">
+					<HeroContent />
+	    		</div>
 
-<!-- 			<div class="flex flex-col mt-20">
-				<div class="flex flex-col">
-					<p>How to install?</p>
-					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
-					  Install catstrap
-					</button>
-					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
-					  Install catstrap-lite
-					</button>
-					<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
-					  Install catstrap-net
-					</button>
+	<!-- 			<div class="flex flex-col mt-20">
+					<div class="flex flex-col">
+						<p>How to install?</p>
+						<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+						  Install catstrap
+						</button>
+						<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+						  Install catstrap-lite
+						</button>
+						<button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 rounded-lg">
+						  Install catstrap-net
+						</button>
+					</div>
+				</div> -->
+			</section>
+
+			<section class="
+				max-[1000px]:w-full
+				max-w-none
+				text-white
+				hero
+				rounded-lg
+				px-6
+				py-8
+				ring
+				shadow-xl
+				ring-gray-900/5
+				h-full
+				w-150
+				bg-gray-500/20
+			">
+				<h1>Build your own operating system.</h1>
+				<br/>
+				<br/>
+				Create a dependency-free operating system for x86_64 and AArch64.
+				<br/>
+				<br/>
+				CatPackage provides essential system utilities within a minimal environment. Installation is handled by CATSTRAP, a dedicated CAST-based installer.
+				<br/>
+				<br/>
+				A command-line interface is also provided for interacting with the catstraplib library, included in the standard distributions of catstrap-lite, catstrap-net, and catstrap.
+				<br/>
+				<div class="inline-flex mt-20">
+				  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l">
+				    Check DOCS
+				  </button>
+				  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
+				    DEMO
+				  </button>
 				</div>
-			</div> -->
-		</section>
-
-		<section class="
-			max-[1000px]:w-full
-			max-w-none
-			text-white
-			hero
-			rounded-lg
-			px-6
-			py-8
-			ring
-			shadow-xl
-			ring-gray-900/5
-			h-full
-			w-150
-			bg-gray-500/20
-		">
-			<h1>Build your own operating system.</h1>
-			<br/>
-			<br/>
-			Create a dependency-free operating system for x86_64 and AArch64.
-			<br/>
-			<br/>
-			CatPackage provides essential system utilities within a minimal environment. Installation is handled by CATSTRAP, a dedicated CAST-based installer.
-			<br/>
-			<br/>
-			A command-line interface is also provided for interacting with the catstraplib library, included in the standard distributions of catstrap-lite, catstrap-net, and catstrap.
-			<br/>
-			<div class="inline-flex mt-20">
-			  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l">
-			    Check DOCS
-			  </button>
-			  <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r">
-			    DEMO
-			  </button>
-			</div>
-		</section>
-	</dev>
-
-	<dev class="docs-container top-full w-full relative flex flex-col">
-		<div class="sticky top-[var(--header-smaller-height)] self-start left-0 h-0 w-[var(--sidebar-width)]">
+			</section>
+		</div>
+		<div id="bottom-container" class="relative top-[calc(100%-var(--header-height))] h-[var(--header-height)] flex justify-center items-center w-full">
+			<ArrowBottom id="bottom-arrow" class="w-[20%] max-w-[100px] h-[50%]" />
+		</div>
+	</div>
+	<div id="second-page">
+		<div class="sticky flex-none top-[var(--header-smaller-height)] self-start left-0 h-0 w-[var(--sidebar-width)]">
 			<SideBar side="left" open={false} navigations={docsNavigations} /> 
 		</div>
-		<div class="docs-pages prose p-5 max-w-none">
-			{
-			    docsNavigations.map(({ title, items }) => (
-			        <section class="pt-10">
-			            <h1>{title}</h1>
+		<div class="docs-container relative flex flex-col">
+			<div class="docs-pages prose p-5 max-w-none">
+				{
+				    docsNavigations.map(({ title, items }) => (
+				        <section class="pt-10">
+				            <h1>{title}</h1>
 
-			            {items.map(({ dest, content: Content }) => (
-			                <section class="mt-15" id={ "docs_page_" + dest}>
-			                    <Content />
-			                </section>
-			            ))}
-			        </section>
-			    ))
-			}
+				            {items.map(({ dest, content: Content }) => (
+				                <section class="mt-15" id={ "docs_page_" + dest}>
+				                    <Content />
+				                </section>
+				            ))}
+				        </section>
+				    ))
+				}
+			</div>
+			<div class="flex justify-center w-full mt-30">
+				<img src="https://raw.githubusercontent.com/ModuDevCore/.github/refs/heads/main/Images/Baner.svg" width="200px"/>
+			</div>
 		</div>
-		<div class="flex justify-center w-full mt-30">
-			<img src="https://raw.githubusercontent.com/ModuDevCore/.github/refs/heads/main/Images/Baner.svg" width="200px"/>
-		</div>
-	</dev>
+	</div>
 </div>
 
 <script>
@@ -237,10 +243,18 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	const logo = $('#logo');
 	const header = $('#header');
 
+	let scroll_animate = false;
+
 	$('#container').on('scroll', function () {
 	    const currentScroll = $(this).scrollTop();
+	    const boundary = this.clientHeight - parseFloat($(':root').css('--header-smaller-height'));
 
-	    if (header.hasClass('smaller') && currentScroll <= headerFreeScroll) {
+
+	    if(current_page == 0 || (currentScroll / boundary) - current_page <= 0)
+	    if(Math.abs((currentScroll / boundary) - current_page) >= 0 && Math.abs((currentScroll / boundary) - current_page) <= 1)
+    		$(":root").css("--page-transition-scale", (currentScroll / boundary) - current_page);
+
+	    if (header.hasClass('smaller') && currentScroll < boundary) {
 			$('#container').stop();
 	        header.removeClass('smaller');
 	    	logo.removeClass('cat_hide cat_show only_text');
@@ -250,7 +264,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 			logo.addClass('cat_show');
 	    	window.actions.sidebar.set("left", false)
 	    }
-	    else if (!header.hasClass('smaller') && currentScroll > headerFreeScroll) {
+	    else if (!header.hasClass('smaller') && currentScroll >= boundary) {
 			$('#container').stop();
 	        header.addClass('smaller');
 			logo.removeClass('cat_hide cat_show');
@@ -260,39 +274,51 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 			logo.addClass('only_text');
 	    	window.actions.sidebar.set("left", true)
 	    }
-
 	});
 
 	$('#container').on('scrollend', function () {
 	    const container = $(this);
+	    const root = $(":root");
+
+	    if (container.is(':animated'))
+	        return;
+
 	    const currentScroll = container.scrollTop();
 
-	    const pageBoundary = container.prop('clientHeight') - parseFloat($(':root').css('--header-smaller-height'));
+	    const pageBoundary = container.prop('clientHeight')
+	        - parseFloat(root.css('--header-smaller-height'));
 
 	    const next_page = currentScroll > headerFreeScroll ? 1 : 0;
 
-	    let scrollTo = currentScroll;
+	    const scrollTo = next_page === 0
+	        ? 0
+	        : Math.max(currentScroll, pageBoundary);
 
-	    if (current_page !== next_page) {
+	    function complete() {
 	        current_page = next_page;
 
-	        scrollTo = current_page === 0
-	            ? 0
-	            : Math.max(currentScroll, pageBoundary);
-	    }
-	    else {
-	        if (current_page === 0) {
-	            scrollTo = 0;
-	        }
-	        else if (current_page === 1 && currentScroll < pageBoundary) {
-	            scrollTo = pageBoundary;
-	        }
+	        root.attr("page", current_page);
+	        root.css("--page-transition-scale", 0);
 	    }
 
 	    if (Math.abs(scrollTo - currentScroll) > 1) {
 	        container.stop().animate({
 	            scrollTop: scrollTo
-	        }, 10);
+	        }, {
+	            duration: 50,
+
+	            step(value) {
+	                root.css(
+	                    "--page-transition-scale",
+	                    (value / pageBoundary) - current_page
+	                );
+	            },
+
+	            complete
+	        });
+	    }
+	    else {
+	        complete();
 	    }
 	});
 </script>
@@ -306,7 +332,42 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 		object-fit: cover;
 		object-position: left;
 	}
-	#background-fill {
+
+	.prose :global(table) {
+	    display: block;
+	    max-width: 100%;
+	    overflow-x: auto;
+	}
+
+	#container > #second-page {
+		display: flex;
+		position: relative;
+		width: 100%;
+	}
+	#container > #first-page {
+		display: block;
+		width: 100%;
+		height: 100vh;
+		opacity: calc(1 - var(--page-transition-scale));
+	}
+
+	:root[page="0"] #container > #first-page #bottom-container {
+		background: rgba(255, 255, 255, calc(var(--page-transition-scale, 0)));
+	}
+	:root[page="1"] #container > #first-page #bottom-container {
+		background: rgba(255, 255, 255, calc(1 + var(--page-transition-scale, 0)));
+	}
+
+	:root[page="1"] #container > #first-page #bottom-arrow {
+		opacity: 0.2;
+		transform: scaleY(calc(var(--page-transition-scale, 0)));
+	}
+	:root[page="0"] #container > #first-page #bottom-arrow {
+		opacity: 0.2;
+		transform: scaleY(calc(1 - var(--page-transition-scale, 0)));
+	}
+
+	#container #background-fill {
 		position: absolute;
 		background: black;
 		z-index: -3;
@@ -317,7 +378,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 		width: 100%;
 		height: 100%;
 	}
-	#background {
+	#container #background {
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -439,8 +500,12 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	}
 
 	#container .docs-container {
-		justify-items: center;
-		align-items: var(--doc-align);
+	    width: auto;
+	    min-width: 0;
+	    flex: 1;
+
+	    justify-items: center;
+	    align-items: var(--doc-align);
 	}
 
 	#container .docs-pages {
@@ -449,11 +514,6 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	}
 
 	@media screen and (max-width: 750px) {
-		#container {
-			display: flex;
-			flex-direction: column;
-		}
-
 		#hero {
 			display: block;
 			padding-top: 10%;
