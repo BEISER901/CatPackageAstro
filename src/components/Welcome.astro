@@ -202,8 +202,20 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 				</div>
 			</section>
 		</div>
-		<div id="bottom-container" class="relative top-[calc(100%-var(--header-height))] h-[var(--header-height)] flex justify-center items-center w-full">
-			<ArrowBottom id="bottom-arrow" class="w-[20%] max-w-[100px] h-[50%]" />
+		<div id="bottom-container" class="
+		    absolute
+		    bottom-0
+		    left-0
+		    h-[var(--header-height)]
+		    flex
+		    justify-center
+		    items-center
+		    w-full
+		">
+		    <ArrowBottom
+		        id="bottom-arrow"
+		        class="w-[20%] max-w-[100px] h-[50%]"
+		    />
 		</div>
 	</div>
 	<div id="second-page">
