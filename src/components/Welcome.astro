@@ -203,10 +203,10 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	</dev>
 
 	<dev class="docs-container top-full w-full relative flex flex-col">
-		<div class="sticky top-[40px] self-start left-0 h-0 w-60">
+		<div class="sticky top-[var(--header-smaller-height)] self-start left-0 h-0 w-[var(--sidebar-width)]">
 			<SideBar side="left" open={false} navigations={docsNavigations} /> 
 		</div>
-		<div class="docs-pages prose p-5 max-w-none max-[1000px]:text-[200%]">
+		<div class="docs-pages prose p-5 max-w-none">
 			{
 			    docsNavigations.map(({ title, items }) => (
 			        <section class="pt-10">
@@ -267,7 +267,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	    const container = $(this);
 	    const currentScroll = container.scrollTop();
 
-	    const pageBoundary = container.prop('clientHeight') - 40;
+	    const pageBoundary = container.prop('clientHeight') - parseFloat($(':root').css('--header-smaller-height'));
 
 	    const next_page = currentScroll > headerFreeScroll ? 1 : 0;
 
@@ -440,24 +440,18 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 
 	#container .docs-container {
 		justify-items: center;
-		align-items: center;
+		align-items: var(--doc-align);
 	}
 
 	#container .docs-pages {
-		width: 700px;
+		width: var(--doc-width);
+		font-size: var(--doc-font-size);
 	}
 
-	@media screen and (max-width: 768px) {
+	@media screen and (max-width: 750px) {
 		#container {
 			display: flex;
 			flex-direction: column;
-		}
-
-		#container .docs-container {
-			align-items: end;
-		}
-		#container .docs-pages {
-			width: 320px;
 		}
 
 		#hero {
