@@ -101,7 +101,7 @@ const {
 		    }
 
 
-		    const container = $('#container');
+		    const container = $('body');
 		    const target = $(document.getElementById("docs_page_" + tag));
 
 		    if (!target.length)
@@ -134,7 +134,7 @@ const {
 
 	let lastActiveTagIdx = null;
 
-	$('#container').on('scroll', function () {
+	$('body').on('scroll', function () {
 	    const sidebar = window.actions.sidebar;
 	    const header = window.actions.header;
 	    const container = $(this);
