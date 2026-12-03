@@ -363,20 +363,20 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 		opacity: calc(1 - var(--page-transition-scale));
 	}
 
-	:root[page="0"] #container > #first-page #bottom-container {
+	#container > #first-page #bottom-container {
 		background: rgba(255, 255, 255, calc(var(--page-transition-scale, 0)));
 	}
 	:root[page="1"] #container > #first-page #bottom-container {
 		background: rgba(255, 255, 255, calc(1 + var(--page-transition-scale, 0)));
 	}
 
+	#container > #first-page #bottom-arrow {
+		opacity: 0.2;
+		transform: scaleY(calc(1 - var(--page-transition-scale, 0)));
+	}
 	:root[page="1"] #container > #first-page #bottom-arrow {
 		opacity: 0.2;
 		transform: scaleY(calc(var(--page-transition-scale, 0)));
-	}
-	:root[page="0"] #container > #first-page #bottom-arrow {
-		opacity: 0.2;
-		transform: scaleY(calc(1 - var(--page-transition-scale, 0)));
 	}
 
 	#container #background-fill {
