@@ -311,6 +311,11 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 
 	        root.attr("page", current_page);
 	        root.css("--page-transition-scale", 0);
+
+	        if(current_page == 0)
+	        	window.actions.sidebar.set("left", false)
+	        else
+	        	window.actions.sidebar.set("left", true)
 	    }
 
 	    if (Math.abs(scrollTo - currentScroll) > 1) {
