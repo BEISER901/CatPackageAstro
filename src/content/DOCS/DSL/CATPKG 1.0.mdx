@@ -1,0 +1,196 @@
+---
+title: "CATPKG 1.0"
+tag: "dsl-catpkg-10"
+---
+
+# CATPKG 1.0 ( DSL )
+
+## About format
+
+The format is formally a “PACKAGEINFO” containing information about the package; it is used during assembly, package installation, removal, and other operations.
+
+The “CATPKG 1.0” header indicates the current format.
+
+The purpose of the file may change depending on the version of the “CATPKG” format; the purpose of the format version depends on the version of the package manager, but support may continue for a very long time due to clearly declared sections and can be expanded using options.
+
+## Brief explanation
+
+`fields` - Options, sections, and other components that contain a value are called fields. <br/>
+
+`options` - It is contained in a special type of section, the content of which consists of options in the format `#option_name value`. <br/>
+
+`sections` - Fields containing a value, excluding option fields (which are often located in sections), are called sections. <br/>
+
+## Notations
+
+`CATPKG 1.0 | CATPKG 1.1 | CATPKG 2.0` - The beginning of the file and the specification of the current format. <br/>
+
+`#` - The start of the option. <br/>
+`// ` - The start of the comment. <br/>
+`-` - separation of sections. <br/>
+
+## Reference
+
+```CATPKG 1.0
+CATPKG 1.0
+__PACKAGE_NAME__
+-
+__BUILD_VERSION__
+-
+__ARCHITECTURE__
+-
+__DESCRIPTION__
+-
+__SHA__
+_
+__DEPENDENCIES__
+-
+__OPTIONS__
+```
+
+### Table purpose of contents
+
+<table>
+  <tr>
+    <td>
+    Macro
+	</td>
+	<td>
+	Description
+	</td>
+	<td>
+	Example
+	</td>
+  </tr>
+  <tr>
+    <td>
+    `__PACKAGE_NAME__`
+	</td>
+	<td>
+		Package name - single line, not empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__BUILD_VERSION__`
+	</td>
+	<td>
+		Build version - single‑line, non‑empty string.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__ARCHITECTURE__`
+	</td>
+	<td>
+		Processor architecture — single-line, not empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__DESCRIPTION__`
+	</td>
+	<td>
+		Package description - multi‑line, may be empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__SHA__`
+	</td>
+	<td>
+		A fingerprint of the package contents certifies that the package contents have not been tampered with (may be rewritten). Single-line, not empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__DEPENDENCIES__`
+	</td>
+	<td>
+		Dependency packages — single‑line, may be empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+
+  <tr>
+    <td>
+    `__OPTIONS__`
+	</td>
+	<td>
+		Contains a list of options that define actions to be taken with the package. Multi-line, may be empty.
+	</td>
+	<td>
+	
+	</td>
+  </tr>
+</table>
+
+### Content Reference
+
+`includes` - Indicates where it is used.
+
+### #soname
+
+includes: `__OPTIONS__`
+
+Specifies the package that the current package replaces, for example, `#soname filesystem` means that the current package replaces filesystem and provides the same functionality.
+
+`#soname __PACKAGE_NAME__`
+
+### #prot
+
+includes: `__OPTIONS__`
+
+Creates a request to PMC with a specified value that will be applied before actions with the packet. The required transmission protocols are specified by numeric values; some protocols are prohibited from execution due to OPSeC policy.
+
+ For convenience and to eliminate backward compatibility conflicts, special post‑processing macros have been introduced, where the protocol call uses the `__PROT_` prefix and the `__` postfix; as a result, the following semantics can be used to call the `SYMLINK` protocol: `__PROT_SYMLINK__`.
+
+To clarify which PMC protocols are allowed for requests, please refer to the `OPSeC_PROT` policy.
+
+### Example of the PACKAGEINFO of the `catpkg` package.
+
+```CATPKG_1.0
+CATPKG 1.0
+catpkg
+-
+__BUILD_VERSION__
+-
+__ARCHITECTURE__
+-
+Native and relative package manager.
+-
+__SHA__
+-
+catstraplib
+base-devel
+-
+#prot __PROT_MKDIR_SOFT__ /var/lib/catpkg
+#prot __PROT_MKDIR_SOFT__ /var/lib/catpkg/commands
+#prot __PROT_MKDIR_SOFT__ /var/lib/catpkg/packages
+#prot __PROT_MKDIR_SOFT__ /var/cache/catpkg/packages
+
+#prot __PROT_SYMLINK__ /usr/lib/catpkg/catstraplib.so.__BUILD_VERSION__:/usr/lib/catstraplib.so.0
+#prot __PROT_EXCEPTION__ EEXIST:0
+```

@@ -3,3 +3,77 @@ title: "Command-line Interface"
 tag: "build-cli"
 ---
 
+# Command-line Interface
+
+The `catpkg-make` command-line interface is implemented as an extension for CATPKG-CLI. You can find the installation instructions for CATPKG-CLI here: [CATPKG-CLI (Installation)](#CATPKG-CLI-INSTALLATIION), and the installation instructions for CATPKG-MAKE here: [CATPKG-MAKE (Installation)](CATPKG-MAKE-INSTALLATION).
+
+## CLI REFERENCE
+
+<table>
+	<tr>
+		<td>
+			Name
+		</td>
+		<td>
+			Description
+		</td>
+	</tr>
+	<tr>
+		<td>
+			catpkg make help
+		</td>
+		<td>
+			List of commands
+		</td>
+	</tr>
+	<tr>
+		<td>
+			catpkg make init
+		</td>
+		<td>
+			Initializing the `catpkg-make` project
+		</td>
+	</tr>
+	<tr>
+		<td>
+			catpkg make build
+		</td>
+		<td>
+			Building the package in the current directory.
+		</td>
+	</tr>
+	<tr>
+		<td>
+			catpkg make clear
+		</td>
+		<td>
+			Cleaning up temporary data.
+		</td>
+	</tr>
+</table>
+
+## Command-line Variables
+<table>
+  <tr>
+    <td>
+    Name
+	</td>
+	<td>
+	Description
+	</td>
+	<td>
+	Example
+	</td>
+  </tr>
+  <tr>
+    <td>
+    `POSTPROC_CUSTOM_MACRO`
+	</td>
+	<td>
+	Sets custom CATPKG postprocessor macros in the format “MACRO_NAME=MACRO_VALUE:MACRO_NAME1=MACRO_VALUE1 ...”
+	</td>
+	<td>
+	`BUILD_VERSION=1.0.0`
+	</td>
+  </tr>
+</table>

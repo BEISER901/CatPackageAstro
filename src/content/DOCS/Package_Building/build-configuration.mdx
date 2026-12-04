@@ -3,3 +3,101 @@ title:	"Build Configuration"
 tag:	"build-configuration"
 ---
 
+# Build Configuration
+Configuration is the main way to declare the behavior of the builder. 
+
+Conceptually, it looks like this:
+configuration ( C macros ) -> CATPKG-CLI ( catpkg-make ) -> catpkg-make-builder
+
+You can specify options, specify scripts that should be called when a choice is made, and so on, so you can specify an option for automatically updating catpkg-make-builder if necessary.
+
+## Reference
+<table>
+  <tr>
+    <td>
+    Name
+	</td>
+	<td>
+	Description
+	</td>
+  </tr>
+  <tr>
+	  <td>
+	  [BUILD_OPTIONS(X)](#BUILD_OPTIONS)
+		</td>
+		<td>
+			Declaration of options.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_TMP_DIRECTORIES(X)](#BUILD_TMP_DIRECTORIES)
+		</td>
+		<td>
+			Options that require a temporary directory `.tmp`.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_TMP_IMPORT(X)](#BUILD_TMP_IMPORT)
+		</td>
+		<td>
+			Options that import data from one directory to the temporary `.tmp` directory.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_SCRIPTS(X)](#BUILD_SCRIPTS)
+		</td>
+		<td>
+			Option build scripts.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_PACKAGE(X)](#BUILD_PACKAGE)
+		</td>
+		<td>
+			Options that require a final build in the .catpackage.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_ARCH_PREPARE(X)](#BUILD_ARCH_PREPARE)
+		</td>
+		<td>
+			Options that require a processor architecture.
+		</td>
+		<td>
+		</td>
+  </tr>
+
+  <tr>
+	  <td>
+	  [BUILD_ENV(X)](#BUILD_ENV)
+		</td>
+		<td>
+			Command-line option variables applicable to the .catpackage build.
+		</td>
+		<td>
+		</td>
+  </tr>
+</table>
+
+## Examples
+You can find examples here: [CATPKG-MAKE ( CONFIGURATION EXAMPLES )](#CATPKG-MAKE-CONFIGURATION-EXAMPLES)

@@ -3,3 +3,33 @@ title: "Building Packages"
 tag: "build-packages"
 ---
 
+# Building Packages
+
+The package assembly is carried out either via CATPKG-MAKE-CLI or through the assembler.
+
+## CLI
+
+```
+cd package-folder
+catpkg make build
+```
+
+OR
+
+```
+POSTPROC_CUSTOM_MACRO="CUSTOM_MACRO=Hello World!:BUILD_VERSION=1.0.0" catpkg make build
+```
+
+
+To build the package, the `PACKAGEINFO` file must be located in the current directory.
+
+The approximate structure of what the package structure should look like in the build directory:
+
+```
+package-folder
+	./PACKAGEINFO
+```
+
+After that, the build will be successfully completed.
+
+## CATPKG-MAKE Builder
