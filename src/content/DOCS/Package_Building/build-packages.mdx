@@ -33,3 +33,100 @@ package-folder
 After that, the build will be successfully completed.
 
 ## CATPKG-MAKE Builder
+
+The package assembly via CATPKG-MAKE is divided into several stages:
+1) Project initialization.
+2) Configuration setup.
+3) Project assembly to apply the configuration.
+4) And package assembly by selecting an option.
+
+### Project initialization
+
+```sh
+mkdir project-folder
+cd project-folder
+
+catpkg make init
+````
+
+Several files will appear in the directory.
+```
+package-folder
+	scripts/
+	config/
+		release.h
+		debug.h
+	data/
+		test-package/
+			usr/
+				bin/
+					test_package_hello.sh
+			PACKAGEINFO
+	src/
+	make-configure.h
+	catpkg-make-x86_64
+```
+
+Files with the following contents will be created:
+
+`make-configure.h`
+```c
+#define RELEASE 1
+#define DEBUG   2
+
+#define MODE RELEASE
+
+#if MODE == RELEASE
+	#include "config/release.h"
+#elif MODE == DEBUG
+	#include "config/debug.h"
+#endif
+```
+
+`config/release.h`
+
+```c
+#define MAKE_CLI_WELCOME_TEXT \
+	"========================================\n" \
+	"             CATPKG MAKE\n" \
+	"      The CATPKG utility builder.\n" \
+	"========================================\n" \
+	"\n" \
+	"Welcome to the CATPKG utility builder!\n" \
+	"Choose which build you need:\n\n"
+
+#define BUILD_ARCH_PREPARE(X) \
+	X(CATPKG_MAKE)
+
+#define BUILD_TMP_DIRECTORIES(X) \
+	X(BUILD_TEST_PACKAGE, "usr") \
+	X(BUILD_TEST_PACKAGE, "usr/bin")
+
+#define BUILD_TMP_IMPORT(X) \
+	X(BUILD_TEST_PACKAGE, "data/test-package/usr/bin/test_package_hello.sh", "usr/bin/test_package_hello.sh")
+
+#define BUILD_SCRIPTS(X) \
+	X(CATPKG_MAKE, "catpkg make build --project")
+
+#define BUILD_PACKAGE(X) \
+	X(BUILD_TEST_PACKAGE)
+
+#define BUILD_OPTIONS(X) \
+	X(BUILD_TEST_PACKAGE, "Build test-package.catpackage") \
+	X(CATPKG_MAKE, "Build catpkg-make project ( Update )")
+
+#define BUILD_ENV(X) \
+	X(BUILD_TEST_PACKAGE, "POSTPROC_CUSTOM_MACRO", "BUILD_VERSION=0.0.0:TEST_DESCRIPTION_MACRO=IS TEST PROJECT!")
+
+```
+
+`config/debug.h`
+
+`data/test-package/usr/bin/test_package_hello.sh`
+
+```sh
+echo "HELLO FROM 'test-package'!"
+```
+
+### Configuration
+
