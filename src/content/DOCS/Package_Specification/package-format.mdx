@@ -3,3 +3,59 @@ title:	"Package Format"
 tag:	"package-format"
 ---
 
+# Package Format
+To implement the default data storage method, the CATPKG 1.0 ( PCKAGEINFO) and CATPKG 1.1 ( FILEINFO ) formats were created; they store information about the package and files.
+<be/>
+<be/>
+There is also the CATPKG 2.0 format, which is a universal format that simplifies the writing of CATPKG 1 formats with a more universal syntax.
+<be/>
+<be/>
+The CATPKG 1.0/1.1 formats have similar syntax, notation, and other features, but different semantics. The common features include the presence of sections, options, and fields; they differ in terms of layout, options, and the purpose of the sections.
+<be/>
+<be/>
+Also, CATPKG 1-2 uses a postprocessor and postprocessor macros; you can read about this here: POSTPROCESS.
+<be/>
+<be/>
+Brief explanation
+<be/>
+<be/>
+fields - Options, sections, and other components that contain a value are called fields. <br/>
+
+options - It is contained in a special type of section, the content of which consists of options in the format #option_name value. <br/>
+
+sections - Fields containing a value, excluding option fields (which are often located in sections), are called sections. <br/>
+
+## Notations
+
+CATPKG 1.0 | CATPKG 1.1 | CATPKG 2.0 - The beginning of the file and the specification of the current format. <br/>
+
+`#` - The start of the option. <br/>
+`//` - The start of the comment. <br/>
+`-` - separation of sections. <br/>
+
+## For example:
+
+```
+CATPKG_1
+CATPKG 1.0
+package_name // The package name indicates that this section is mandatory.
+- // The separator between sections
+__BUILD_VERSION__ // This is a postprocessor macro. Instead of negt, you can substitute the package version, or you can simply specify the version manually ( For example "1.0.0") . The macros themselves can be any and can be placed anywhere; they are not dependent on the syntax.
+- 
+__ARCHITECTURE__ // This section indicates the processor architecture; instead of the macro, you can substitute x86_64 or aarch64 to specify which architecture the package is built for.
+- 
+Is description for package
+Is may multy-line
+-
+__SHA__ // This is the payload fingerprint, excluding the PACKAGEINFO text; it can be modified, so it is not the primary indicator that the packet has not been modified. This macro is transmitted automatically.
+- // This section is a list of dependencies; the package names are listed here.
+-
+package_name1
+package_name2
+package_name3
+-
+// This is where the options begin.
+#prot __PROT_MKDIR__ __HOME_PATH__/test // Let’s assume this option creates a request to PMC using the MKDIR command to create a folder along the path to the home directory.
+
+#soname similar_package_name // This option indicates that the given package replaces the package called “similar_package_name”.
+```
