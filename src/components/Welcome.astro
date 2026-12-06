@@ -358,6 +358,12 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 		font-size: var(--doc-font-size);
 	}
 
+	.docs-page {
+	    content-visibility: auto;
+	    contain-intrinsic-size: auto 700px;
+	    contain: layout paint;
+	}
+
 	@media screen and (max-width: 750px) {
 		#hero {
 			display: block;
@@ -482,30 +488,26 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	        ? 0
 	        : Math.max(currentScroll, pageBoundary);
 
-	    function complete() {
-	        current_page = next_page;
+		async function complete() {
+		    current_page = next_page;
 
-	        root.attr("page", current_page);
-	        root.css("--page-transition-scale", 0);
+		    root.attr("page", current_page);
+		    root.css("--page-transition-scale", 0);
 
-	        scroll_animate = false;
+		    scroll_animate = false;
 
-	        updateHeader(current_page === 1);
+		    if (!size_change_processed) {
+		        size_change_processed = true;
 
-	        if(!size_change_processed) {    
-				updateViewport();
+		        await scheduler.yield();
 
-			    requestUpdate();
+		        updateViewport();
+		        requestUpdate();
+		        updateScroll();
 
-			   	updateScroll();
-
-			   	size_change_processed = true;
-
-			   	onScrollEnd();
-
-	        }
-	    }
-
+		        onScrollEnd();
+		    }
+		}
 	    if (Math.abs(scrollTo - currentScroll) <= 1) {
 	        complete();
 	        return;
@@ -723,7 +725,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 				<div class="docs-pages prose p-5 max-w-none">
 					{
 					    docsNavigations.map(({ title, items }) => (
-					        <section class="pt-10">
+					        <section class="docs-page pt-10">
 					            <h1>{title}</h1>
 
 					            {items.map(({ dest, content: Content }) => (
