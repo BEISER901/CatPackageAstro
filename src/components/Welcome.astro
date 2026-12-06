@@ -448,7 +448,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 
 	    logo.addClass(smaller ? 'only_text' : 'cat_show');
 
-	    window.actions.sidebar.set("left", smaller);
+	    // window.actions.sidebar.set("left", smaller);
 	}
 
 	function updateScroll() {
@@ -516,7 +516,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 	    scroll_el.stop(true, false).animate({
 	        scrollTop: scrollTo
 	    }, {
-	        duration: 300,
+	        duration: 700,
 	        easing: 'swing',
 	        complete
 	    });
@@ -571,7 +571,7 @@ const docsNavigations = Object.entries(docsNavigationsMap).map(
 			scroll_el.stop(true, false).animate({
 		        scrollTop: scrollTo
 		    }, {
-		        duration: 300,
+		        duration: 700,
 		        easing: 'swing',
 		        complete() {
 		        	lock = false;

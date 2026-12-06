@@ -14,8 +14,7 @@ const {
 	class:list={[
 	    "docs_sidebar",
 	    "scrollbar-thin",
-	    side,
-	    open ? "open" : "close"
+	    side
 	]}>
 	<div class="flex w-full flex-none">
 		
@@ -44,7 +43,7 @@ const {
 	window.actions ??= {};
 
 	let lastActiveTag = null;
-	
+
 	window.actions.sidebar = {
 		auto_scroll_active_detector: true,
 	    set(side, open) {
@@ -222,6 +221,7 @@ const {
         	lastActiveTagIdx = activeTagIdx;
 	    }
 	});
+	window.actions.sidebar.set("left", false)
 </script>
 
 <style>
