@@ -88,7 +88,7 @@ import HeroContent from "content/hero.mdx"
 	    height: calc(
 	        var(--header-height) +
 	        (var(--header-smaller-height) - var(--header-height))
-	        * var(--page-transition-scale, 0)
+	        * clamp(0, var(--page-transition-scale, 0), 1)
 	    );
 	}
 
@@ -96,7 +96,7 @@ import HeroContent from "content/hero.mdx"
 	    height: calc(
 	        var(--header-height) +
 	        (var(--header-smaller-height) - var(--header-height))
-	        * calc(1 - (var(--page-transition-scale, 0) * -1))
+	        * clamp(0, calc(1 + var(--page-transition-scale, 0)), 1)
 	    );
 	}
 
